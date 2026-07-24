@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seattle Town Car Best Ride | Luxury Chauffeur &amp; Airport Transportation</title>
+<meta name="description" content="Premium chauffeured town car service in Seattle, SeaTac, Bellevue &amp; the Eastside. Licensed, insured, 24/7 airport transfers, corporate travel, weddings &amp; special events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0D1B2A;
+    --navy:#1B263B;
+    --gold:#C8A75A;
+    --gold-soft:#E4CE9B;
+    --white:#FFFFFF;
+    --section:#F8F9FA;
+    --ink:#1A1A1A;
+    --ink-soft:#5B6472;
+    --line:#E4E7EB;
+    --shadow:0 20px 60px -20px rgba(13,27,42,0.25);
+    --shadow-soft:0 10px 30px -12px rgba(13,27,42,0.12);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;font-weight:600;color:var(--navy-deep);line-height:1.15;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);display:inline-block;}
+  .container{max-width:1240px;margin:0 auto;padding:0 32px;}
+  section{position:relative;}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+
+  /* ============ ROUTE LINE (signature motif) ============ */
+  .route-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .route-path{
+    fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;
+    stroke-dasharray:8 2000;
+    animation:draw-route 3.6s var(--ease) forwards;
+  }
+  @keyframes draw-route{
+    0%{stroke-dashoffset:2000;}
+    100%{stroke-dashoffset:0;stroke-dasharray:2000 2000;}
+  }
+
+  /* ============ REVEAL ON SCROLL ============ */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease);}
+  .reveal.is-visible{opacity:1;transform:translateY(0);}
+  .reveal-stagger.is-visible > *{opacity:1;transform:translateY(0);}
+  .reveal-stagger > *{opacity:0;transform:translateY(24px);transition:opacity 0.7s var(--ease),transform 0.7s var(--ease);}
+  .reveal-stagger.is-visible > *:nth-child(1){transition-delay:0.05s;}
+  .reveal-stagger.is-visible > *:nth-child(2){transition-delay:0.15s;}
+  .reveal-stagger.is-visible > *:nth-child(3){transition-delay:0.25s;}
+  .reveal-stagger.is-visible > *:nth-child(4){transition-delay:0.35s;}
+  .reveal-stagger.is-visible > *:nth-child(5){transition-delay:0.45s;}
+  .reveal-stagger.is-visible > *:nth-child(6){transition-delay:0.55s;}
+
+  /* ============ BUTTONS ============ */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:16px 34px;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;
+    border-radius:2px;transition:all 0.35s var(--ease);white-space:nowrap;
+  }
+  .btn-gold{background:var(--gold);color:var(--navy-deep);}
+  .btn-gold:hover{background:var(--navy-deep);color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow);}
+  .btn-outline{border:1px solid rgba(255,255,255,0.5);color:#fff;background:transparent;}
+  .btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+  .btn-outline-dark{border:1px solid var(--navy);color:var(--navy-deep);background:transparent;}
+  .btn-outline-dark:hover{background:var(--navy-deep);color:#fff;border-color:var(--navy-deep);}
+  .btn-sm{padding:12px 24px;font-size:0.75rem;}
+
+  /* ============ HEADER ============ */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    padding:26px 0;
+    transition:all 0.4s var(--ease);
+    background:transparent;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(13,27,42,0.92);
+    backdrop-filter:blur(14px);
+    box-shadow:0 4px 30px rgba(0,0,0,0.15);
+  }
+  header .container{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:12px;}
+  .logo-mark{width:34px;height:34px;flex-shrink:0;}
+  .logo-text{font-family:'Playfair Display',serif;color:#fff;line-height:1;}
+  .logo-text .big{font-size:1.15rem;font-weight:700;letter-spacing:0.03em;display:block;}
+  .logo-text .small{font-size:0.6rem;letter-spacing:0.32em;color:var(--gold);font-family:'Inter',sans-serif;font-weight:600;display:block;margin-top:3px;}
+  nav{display:flex;align-items:center;gap:40px;}
+  nav ul{display:flex;gap:34px;}
+  nav a{
+    color:rgba(255,255,255,0.82);font-size:0.82rem;font-weight:500;letter-spacing:0.01em;
+    position:relative;padding-bottom:4px;
+  }
+  nav a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width 0.3s var(--ease);}
+  nav a:hover{color:#fff;}
+  nav a:hover::after{width:100%;}
+  .header-actions{display:flex;align-items:center;gap:26px;}
+  .phone-link{color:#fff;font-size:0.88rem;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .phone-link svg{width:15px;height:15px;stroke:var(--gold);}
+  .menu-toggle{display:none;width:26px;height:20px;position:relative;flex-direction:column;justify-content:space-between;z-index:1001;}
+  .menu-toggle span{width:100%;height:1.5px;background:#fff;transition:all 0.3s var(--ease);}
+  .menu-toggle.open span:nth-child(1){transform:translateY(9px) rotate(45deg);}
+  .menu-toggle.open span:nth-child(2){opacity:0;}
+  .menu-toggle.open span:nth-child(3){transform:translateY(-9px) rotate(-45deg);}
+
+  /* ============ HERO ============ */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    background:
+      radial-gradient(ellipse 900px 600px at 85% 20%, rgba(200,167,90,0.14), transparent 60%),
+      linear-gradient(180deg,#0A1420 0%, var(--navy-deep) 45%, var(--navy) 100%);
+    position:relative;overflow:hidden;
+    padding:150px 0 100px;
+  }
+  .hero .container{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:center;}
+  .hero-copy .eyebrow{color:var(--gold-soft);}
+  .hero-copy .eyebrow::before{background:var(--gold-soft);}
+  .hero-copy h1{
+    color:#fff;font-size:clamp(2.6rem,4.6vw,4.1rem);margin:22px 0 26px;font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .hero-copy h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero-copy p.lead{
+    color:rgba(255,255,255,0.72);font-size:1.08rem;line-height:1.7;max-width:520px;margin-bottom:38px;font-weight:300;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:56px;}
+  .trust-row{display:flex;flex-wrap:wrap;gap:30px 38px;}
+  .trust-item{display:flex;align-items:center;gap:10px;}
+  .trust-item svg{width:17px;height:17px;stroke:var(--gold);flex-shrink:0;}
+  .trust-item span{color:rgba(255,255,255,0.78);font-size:0.8rem;font-weight:500;letter-spacing:0.01em;}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:0.85rem;}
+
+  .hero-visual{position:relative;}
+  .car-frame{
+    position:relative;aspect-ratio:4/5;border:1px solid rgba(200,167,90,0.3);
+    border-radius:2px;overflow:hidden;
+    background:linear-gradient(145deg,#152238,#0D1B2A 60%);
+  }
+  .car-frame svg{width:100%;height:100%;}
+  .car-frame .frame-tag{
+    position:absolute;bottom:26px;left:26px;right:26px;
+    display:flex;justify-content:space-between;align-items:flex-end;
+  }
+  .frame-tag .label{color:rgba(255,255,255,0.55);font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;}
+  .frame-tag .value{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;font-style:italic;}
+  .corner-brace{position:absolute;width:26px;height:26px;border-color:var(--gold);}
+  .corner-brace.tl{top:-1px;left:-1px;border-top:1px solid;border-left:1px solid;}
+  .corner-brace.br{bottom:-1px;right:-1px;border-bottom:1px solid;border-right:1px solid;}
+
+  .scroll-cue{
+    position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;z-index:2;
+  }
+  .scroll-cue .line{width:1px;height:38px;background:linear-gradient(180deg,var(--gold),transparent);animation:cue-pulse 2.2s ease-in-out infinite;}
+  .scroll-cue span{color:rgba(255,255,255,0.45);font-size:0.62rem;letter-spacing:0.24em;text-transform:uppercase;}
+  @keyframes cue-pulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+
+  /* ============ MARQUEE STRIP ============ */
+  .strip{background:var(--navy-deep);padding:22px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.06);border-bottom:1px solid rgba(255,255,255,0.06);}
+  .strip-track{display:flex;gap:70px;white-space:nowrap;animation:scroll-strip 32s linear infinite;width:max-content;}
+  @keyframes scroll-strip{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .strip-item{display:flex;align-items:center;gap:14px;color:rgba(255,255,255,0.55);font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;font-weight:500;}
+  .strip-item b{color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;font-weight:600;text-transform:none;letter-spacing:0;}
+  .strip-dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:0.5;}
+
+  /* ============ SECTION SHARED ============ */
+  .section-pad{padding:120px 0;}
+  .section-head{max-width:640px;margin-bottom:70px;}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
+  .section-head h2{font-size:clamp(2rem,3.2vw,2.7rem);margin:18px 0 20px;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;line-height:1.7;}
+  .bg-section{background:var(--section);}
+
+  /* ============ SERVICES ============ */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line);border:1px solid var(--line);}
+  .service-card{background:#fff;padding:48px 40px;transition:background 0.4s var(--ease);position:relative;}
+  .service-card:hover{background:var(--navy-deep);}
+  .service-card:hover h3,.service-card:hover p{color:rgba(255,255,255,0.9);}
+  .service-card:hover .num{color:rgba(255,255,255,0.15);}
+  .service-card:hover .svc-link{color:var(--gold);}
+  .service-card .num{font-family:'Playfair Display',serif;font-style:italic;font-size:0.95rem;color:var(--line);display:block;margin-bottom:26px;transition:color 0.4s var(--ease);}
+  .service-card .icon-wrap{width:44px;height:44px;margin-bottom:22px;}
+  .service-card .icon-wrap svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.1;}
+  .service-card h3{font-size:1.22rem;margin-bottom:12px;transition:color 0.4s var(--ease);}
+  .service-card p{color:var(--ink-soft);font-size:0.9rem;line-height:1.65;margin-bottom:22px;transition:color 0.4s var(--ease);}
+  .svc-link{font-size:0.76rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy);display:inline-flex;align-items:center;gap:8px;transition:color 0.4s var(--ease);}
+  .svc-link svg{width:13px;height:13px;transition:transform 0.3s var(--ease);}
+  .service-card:hover .svc-link svg{transform:translateX(4px);}
+
+  /* ============ FLEET ============ */
+  .fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .fleet-card{border:1px solid var(--line);border-radius:2px;overflow:hidden;transition:box-shadow 0.4s var(--ease),transform 0.4s var(--ease);background:#fff;}
+  .fleet-card:hover{box-shadow:var(--shadow-soft);transform:translateY(-6px);}
+  .fleet-visual{aspect-ratio:16/10;background:linear-gradient(160deg,#0D1B2A,#1B263B);position:relative;display:flex;align-items:center;justify-content:center;padding:20px;}
+  .fleet-visual svg{width:78%;height:auto;}
+  .fleet-visual .tier{position:absolute;top:18px;left:18px;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(200,167,90,0.4);padding:5px 10px;}
+  .fleet-body{padding:30px 30px 34px;}
+  .fleet-body h3{font-size:1.3rem;margin-bottom:6px;}
+  .fleet-body .tagline{color:var(--gold);font-family:'Playfair Display',serif;font-style:italic;font-size:0.92rem;margin-bottom:18px;}
+  .fleet-specs{display:flex;gap:22px;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--line);}
+  .fleet-spec{display:flex;flex-direction:column;gap:4px;}
+  .fleet-spec .n{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--navy-deep);}
+  .fleet-spec .l{font-size:0.68rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-soft);}
+  .fleet-body ul{margin-bottom:24px;}
+  .fleet-body li{font-size:0.85rem;color:var(--ink-soft);padding:5px 0;display:flex;align-items:center;gap:10px;}
+  .fleet-body li::before{content:'';width:5px;height:5px;background:var(--gold);border-radius:50%;flex-shrink:0;}
+
+  /* ============ WHY CHOOSE ============ */
+  .why-section{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden;}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);}
+  .why-card{padding:44px 32px;background:var(--navy-deep);transition:background 0.4s var(--ease);}
+  .why-card:hover{background:var(--navy);}
+  .why-card .icon-wrap{width:38px;height:38px;margin-bottom:24px;}
+  .why-card .icon-wrap svg{width:100%;height:100%;stroke:var(--gold);fill:none;stroke-width:1.1;}
+  .why-card h4{color:#fff;font-size:1.02rem;font-family:'Inter',sans-serif;font-weight:600;margin-bottom:10px;}
+  .why-card p{color:rgba(255,255,255,0.55);font-size:0.83rem;line-height:1.6;}
+  .why-section .section-head h2{color:#fff;}
+  .why-section .section-head p{color:rgba(255,255,255,0.6);}
+  .why-section .eyebrow{color:var(--gold-soft);}
+  .why-section .eyebrow::before{background:var(--gold-soft);}
+
+  /* ============ PROCESS ============ */
+  .process-row{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative;}
+  .process-row::before{
+    content:'';position:absolute;top:34px;left:16.6%;right:16.6%;height:1px;
+    background:repeating-linear-gradient(90deg,var(--gold) 0,var(--gold) 6px,transparent 6px,transparent 14px);
+  }
+  .process-step{text-align:center;padding:0 30px;position:relative;}
+  .process-num{
+    width:68px;height:68px;border-radius:50%;background:#fff;border:1px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 28px;position:relative;z-index:2;
+    font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:1.4rem;
+  }
+  .process-step h3{font-size:1.15rem;margin-bottom:12px;}
+  .process-step p{color:var(--ink-soft);font-size:0.88rem;line-height:1.65;max-width:280px;margin:0 auto;}
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .testimonial-card{background:#fff;border:1px solid var(--line);padding:38px 34px;position:relative;}
+  .testimonial-card .quote-mark{font-family:'Playfair Display',serif;font-style:italic;font-size:3rem;color:var(--gold-soft);line-height:0.5;display:block;margin-bottom:22px;}
+  .testimonial-card .stars{display:block;margin-bottom:16px;}
+  .testimonial-card p.txt{font-size:0.92rem;line-height:1.75;color:var(--ink);margin-bottom:26px;font-style:italic;}
+  .reviewer{display:flex;align-items:center;gap:12px;padding-top:20px;border-top:1px solid var(--line);}
+  .reviewer .avatar{width:38px;height:38px;border-radius:50%;background:var(--navy-deep);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:0.95rem;flex-shrink:0;}
+  .reviewer .name{font-size:0.86rem;font-weight:600;color:var(--navy-deep);}
+  .reviewer .meta{font-size:0.75rem;color:var(--ink-soft);}
+
+  /* ============ FAQ ============ */
+  .faq-wrap{max-width:820px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:26px 4px;text-align:left;font-size:1.02rem;font-weight:500;color:var(--navy-deep);font-family:'Playfair Display',serif;
+  }
+  .faq-q .plus{width:22px;height:22px;position:relative;flex-shrink:0;}
+  .faq-q .plus::before,.faq-q .plus::after{content:'';position:absolute;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%);transition:transform 0.35s var(--ease);}
+  .faq-q .plus::before{width:14px;height:1.5px;}
+  .faq-q .plus::after{width:1.5px;height:14px;}
+  .faq-item.open .plus::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height 0.45s var(--ease);}
+  .faq-a p{padding:0 4px 26px;color:var(--ink-soft);font-size:0.9rem;line-height:1.75;max-width:700px;}
+
+  /* ============ CTA BAND ============ */
+  .cta-band{
+    background:linear-gradient(120deg,var(--navy-deep),var(--navy) 130%);
+    padding:90px 0;text-align:center;position:relative;overflow:hidden;
+  }
+  .cta-band h2{color:#fff;font-size:clamp(1.9rem,3vw,2.5rem);margin-bottom:18px;}
+  .cta-band p{color:rgba(255,255,255,0.65);font-size:1rem;margin-bottom:36px;}
+  .cta-band .btn-row{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* ============ FOOTER ============ */
+  footer{background:#08131F;color:rgba(255,255,255,0.55);padding:90px 0 0;}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:70px;border-bottom:1px solid rgba(255,255,255,0.08);}
+  .footer-brand p{font-size:0.85rem;line-height:1.75;margin:20px 0 26px;max-width:280px;}
+  .footer-social{display:flex;gap:12px;}
+  .footer-social a{width:36px;height:36px;border:1px solid rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.3s var(--ease);}
+  .footer-social a:hover{border-color:var(--gold);background:rgba(200,167,90,0.1);}
+  .footer-social svg{width:15px;height:15px;stroke:rgba(255,255,255,0.7);}
+  .footer-col h5{color:#fff;font-family:'Inter',sans-serif;font-size:0.76rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:24px;font-weight:600;}
+  .footer-col li{margin-bottom:13px;}
+  .footer-col a{font-size:0.86rem;transition:color 0.3s var(--ease);}
+  .footer-col a:hover{color:var(--gold);}
+  .footer-contact li{display:flex;gap:12px;margin-bottom:18px;font-size:0.86rem;line-height:1.5;}
+  .footer-contact svg{width:16px;height:16px;stroke:var(--gold);flex-shrink:0;margin-top:2px;}
+  .footer-bottom{padding:26px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.78rem;}
+  .footer-bottom a{margin-left:22px;}
+
+  /* ============ FLOATING MOBILE CALL ============ */
+  .float-call{
+    display:none;position:fixed;bottom:22px;right:22px;z-index:900;
+    width:58px;height:58px;border-radius:50%;background:var(--gold);
+    align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(200,167,90,0.5);
+  }
+  .float-call svg{width:24px;height:24px;stroke:var(--navy-deep);}
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width:1024px){
+    .hero .container{grid-template-columns:1fr;}
+    .hero-visual{max-width:420px;}
+    .services-grid,.fleet-grid,.testimonial-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:860px){
+    nav ul{display:none;}
+    .menu-toggle{display:flex;}
+    .header-actions .phone-link span{display:none;}
+    header.mobile-open{background:rgba(13,27,42,0.98);backdrop-filter:blur(14px);padding-bottom:26px;}
+    header.mobile-open nav{position:static;}
+    header.mobile-open nav ul{
+      display:flex;flex-direction:column;gap:0;margin-top:24px;
+    }
+    header.mobile-open nav ul li{border-top:1px solid rgba(255,255,255,0.08);}
+    header.mobile-open nav ul li a{display:block;padding:16px 4px;}
+    nav{width:100%;}
+    header .container{flex-wrap:wrap;}
+    .process-row{grid-template-columns:1fr;gap:50px;}
+    .process-row::before{display:none;}
+    .float-call{display:flex;}
+  }
+  @media (max-width:680px){
+    .container{padding:0 22px;}
+    .section-pad{padding:80px 0;}
+    .services-grid,.fleet-grid,.testimonial-grid,.why-grid{grid-template-columns:1fr;}
+    .hero{padding-top:130px;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;}
+    .footer-grid{grid-template-columns:1fr;gap:44px;}
+    .cta-band .btn-row{flex-direction:column;align-items:stretch;}
+    .cta-band .btn-row .btn{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#home" class="logo" aria-label="Seattle Town Car Best Ride home">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="19" stroke="#C8A75A" stroke-width="1"/>
+        <path d="M6 24C11 14 16 10 20 10C24 10 29 14 34 24" stroke="#C8A75A" stroke-width="1.1" stroke-linecap="round"/>
+        <circle cx="20" cy="10" r="1.6" fill="#C8A75A"/>
+      </svg>
+      <span class="logo-text"><span class="big">Seattle Town Car</span><span class="small">BEST RIDE</span></span>
+    </a>
+    <nav id="siteNav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Airport Transfers</a></li>
+        <li><a href="#services">Corporate</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+12062956092" class="phone-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(206) 295‑6092</span>
+      </a>
+      <a href="#booking" class="btn btn-gold btn-sm">Book Now</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <svg class="route-svg" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+    <path class="route-path" d="M -50 650 C 200 700, 350 500, 500 480 S 750 300, 900 260 S 1150 120, 1300 90" />
+  </svg>
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">Seattle · SeaTac · Bellevue · Eastside</span>
+      <h1>Arrive On Time.<br>Travel <em>In Style.</em></h1>
+      <p class="lead">Private chauffeured town car service for executives, travelers, and special occasions — licensed, insured, and available across the greater Seattle area, 24 hours a day.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-gold">Book Your Ride</a>
+        <a href="#quote" class="btn btn-outline">Get Instant Quote</a>
+      </div>
+      <div class="trust-row">
+        <div class="trust-item"><span class="stars">★★★★★</span><span>5.0 on Google Reviews</span></div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg>
+          <span>Licensed &amp; Insured</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <span>Available 24/7</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>Professional Chauffeurs</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="car-frame">
+        <span class="corner-brace tl"></span><span class="corner-brace br"></span>
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" aria-label="Illustration of a luxury town car">
+          <ellipse cx="200" cy="330" rx="150" ry="10" fill="rgba(0,0,0,0.35)"/>
+          <path d="M70 300 L95 250 Q110 225 150 220 L250 220 Q290 225 305 250 L330 300 Z" fill="#152238" stroke="#C8A75A" stroke-width="1.2"/>
+          <path d="M70 300 L330 300 L322 320 Q318 330 305 330 L95 330 Q82 330 78 320 Z" fill="#0D1B2A" stroke="#C8A75A" stroke-width="1.2"/>
+          <path d="M130 222 L150 260 L250 260 L270 222" fill="none" stroke="#C8A75A" stroke-width="1"/>
+          <line x1="200" y1="222" x2="200" y2="260" stroke="#C8A75A" stroke-width="1"/>
+          <circle cx="130" cy="330" r="26" fill="#0A1420" stroke="#C8A75A" stroke-width="1.4"/>
+          <circle cx="130" cy="330" r="10" fill="none" stroke="#C8A75A" stroke-width="1"/>
+          <circle cx="270" cy="330" r="26" fill="#0A1420" stroke="#C8A75A" stroke-width="1.4"/>
+          <circle cx="270" cy="330" r="10" fill="none" stroke="#C8A75A" stroke-width="1"/>
+          <rect x="60" y="288" width="16" height="6" rx="2" fill="#C8A75A"/>
+          <rect x="324" y="288" width="16" height="6" rx="2" fill="#C8A75A"/>
+        </svg>
+        <div class="frame-tag">
+          <span class="label">The Fleet</span>
+          <span class="value">Executive Sedan</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ============ MARQUEE STRIP ============ -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <div class="strip-item"><b>15+ Years</b> in Business<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>40,000+</b> Rides Completed<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>5.0★</b> Google Rating<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>24/7</b> Availability<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>SeaTac</b> Preferred Provider<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>15+ Years</b> in Business<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>40,000+</b> Rides Completed<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>5.0★</b> Google Rating<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>24/7</b> Availability<span class="strip-dot"></span></div>
+    <div class="strip-item"><b>SeaTac</b> Preferred Provider<span class="strip-dot"></span></div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section-pad" id="services">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Offer</span>
+      <h2>Chauffeured Service for Every Occasion</h2>
+      <p>From a 5 a.m. flight to SeaTac to a black-tie evening downtown, one standard of service follows you throughout Seattle, Bellevue, and the Eastside.</p>
+    </div>
+  </div>
+  <div class="container" style="padding:0;">
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <span class="num">01</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 19h19M6.5 19l1.2-9.5A2 2 0 0 1 9.7 7.7h4.6a2 2 0 0 1 2 1.8L17.5 19M9 12h6"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></div>
+        <h3>Airport Transfers</h3>
+        <p>Reliable, flight-tracked pickups and drop-offs at SeaTac Airport — meet &amp; greet included, every time.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="service-card">
+        <span class="num">02</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Corporate Travel</h3>
+        <p>Dependable transportation for executives and teams, with billing accounts built for busy calendars.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="service-card">
+        <span class="num">03</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3>Hourly Chauffeur</h3>
+        <p>Reserve your car and driver by the hour for meetings, errands, or a day exploring the city at your pace.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="service-card">
+        <span class="num">04</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-9.5-9.3C.8 8.6 2.3 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.7 0 5.2 3.6 3.5 6.7C19 15.8 12 21 12 21z"/></svg></div>
+        <h3>Wedding Transportation</h3>
+        <p>Elegant, on-time arrivals for the wedding party — a calm, polished ride on the most important day.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="service-card">
+        <span class="num">05</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c1.5 1.5 3 1.5 4.5 0s3-1.5 4.5 0 3 1.5 4.5 0 3-1.5 4.5 0"/><path d="M4 16V8a2 2 0 0 1 2-2h4l2 3h6a2 2 0 0 1 2 2v5"/></svg></div>
+        <h3>Cruise Port Transfers</h3>
+        <p>Smooth connections to and from Pier 66 and Pier 91, timed around your cruise line's schedule.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="service-card">
+        <span class="num">06</span>
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2s6 5.5 6 11a6 6 0 0 1-12 0c0-5.5 6-11 6-11z"/></svg></div>
+        <h3>City Tours &amp; Events</h3>
+        <p>Private, narrated tours of Seattle's landmarks, or discreet transportation for special events downtown.</p>
+        <a href="#" class="svc-link">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FLEET ============ -->
+<section class="section-pad bg-section" id="fleet">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Fleet</span>
+      <h2>Late-Model Vehicles, Immaculately Kept</h2>
+      <p>Every vehicle is inspected before each shift, professionally detailed, and stocked with water and Wi‑Fi.</p>
+    </div>
+    <div class="fleet-grid reveal-stagger">
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <span class="tier">Sedan</span>
+          <svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 100 L35 70 Q45 55 70 53 L200 53 Q225 55 235 70 L250 100 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <path d="M20 100 L250 100 L246 112 Q244 118 236 118 L34 118 Q26 118 24 112 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <line x1="80" y1="55" x2="95" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="190" y1="55" x2="175" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="95" y1="82" x2="175" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <circle cx="78" cy="118" r="16" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <circle cx="192" cy="118" r="16" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Executive Sedan</h3>
+          <p class="tagline">Cadillac CT6 or equivalent</p>
+          <div class="fleet-specs">
+            <div class="fleet-spec"><span class="n">3</span><span class="l">Passengers</span></div>
+            <div class="fleet-spec"><span class="n">2</span><span class="l">Luggage</span></div>
+            <div class="fleet-spec"><span class="n">A+</span><span class="l">Condition</span></div>
+          </div>
+          <ul>
+            <li>Leather interior</li>
+            <li>Complimentary Wi‑Fi</li>
+            <li>Bottled water</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline-dark btn-sm" style="width:100%;">Reserve This Vehicle</a>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <span class="tier">SUV</span>
+          <svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 100 L28 62 Q36 50 60 48 L215 48 Q240 50 250 65 L262 100 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <path d="M15 100 L262 100 L258 114 Q256 120 248 120 L28 120 Q20 120 18 114 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <line x1="68" y1="50" x2="78" y2="80" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="205" y1="50" x2="196" y2="80" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="78" y1="80" x2="196" y2="80" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="140" y1="50" x2="138" y2="80" stroke="#C8A75A" stroke-width="1"/>
+            <circle cx="75" cy="120" r="18" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <circle cx="202" cy="120" r="18" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Luxury SUV</h3>
+          <p class="tagline">Cadillac Escalade or equivalent</p>
+          <div class="fleet-specs">
+            <div class="fleet-spec"><span class="n">6</span><span class="l">Passengers</span></div>
+            <div class="fleet-spec"><span class="n">6</span><span class="l">Luggage</span></div>
+            <div class="fleet-spec"><span class="n">A+</span><span class="l">Condition</span></div>
+          </div>
+          <ul>
+            <li>Ample cargo space</li>
+            <li>Captain's chair seating</li>
+            <li>Ideal for groups &amp; families</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline-dark btn-sm" style="width:100%;">Reserve This Vehicle</a>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <span class="tier">Executive Van</span>
+          <svg viewBox="0 0 300 140" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 100 L22 55 Q24 44 40 44 L230 44 Q252 44 258 65 L265 100 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <path d="M18 100 L265 100 L261 114 Q259 120 251 120 L30 120 Q22 120 20 114 Z" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <line x1="60" y1="46" x2="60" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="120" y1="46" x2="120" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="180" y1="46" x2="180" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <line x1="40" y1="82" x2="240" y2="82" stroke="#C8A75A" stroke-width="1"/>
+            <circle cx="78" cy="120" r="18" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+            <circle cx="205" cy="120" r="18" fill="none" stroke="#C8A75A" stroke-width="1.3"/>
+          </svg>
+        </div>
+        <div class="fleet-body">
+          <h3>Executive Van</h3>
+          <p class="tagline">Mercedes‑Benz Sprinter or equivalent</p>
+          <div class="fleet-specs">
+            <div class="fleet-spec"><span class="n">11</span><span class="l">Passengers</span></div>
+            <div class="fleet-spec"><span class="n">10</span><span class="l">Luggage</span></div>
+            <div class="fleet-spec"><span class="n">A+</span><span class="l">Condition</span></div>
+          </div>
+          <ul>
+            <li>Group &amp; event transport</li>
+            <li>Reclining leather seats</li>
+            <li>Onboard climate zones</li>
+          </ul>
+          <a href="#booking" class="btn btn-outline-dark btn-sm" style="width:100%;">Reserve This Vehicle</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section-pad why-section" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Seattle Town Car Best Ride</span>
+      <h2>Details Most Companies Overlook</h2>
+      <p>Fifteen years serving Seattle's most demanding travelers has taught us where luxury transportation is won or lost.</p>
+    </div>
+  </div>
+  <div class="container" style="padding:0;">
+    <div class="why-grid reveal-stagger">
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h4>Professional Chauffeurs</h4>
+        <p>Background-checked, uniformed, and trained in discretion and hospitality.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-1 .1-1.3.5l-.4.4c-.4.4-.3 1 .2 1.3L9 12l-2 3H3l-1 1 3 2 2 3 1-1v-4l3-2 3.6 5.7c.3.5.9.6 1.3.2l.4-.4c.4-.3.6-.8.5-1.3z"/></svg></div>
+        <h4>Live Flight Tracking</h4>
+        <p>We monitor your flight and adjust pickup timing automatically — no need to call.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h4>24/7 Availability</h4>
+        <p>Early flights, late-night events — dispatch and support are always on.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-7h14l2 7"/><path d="M5 12h14v6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></div>
+        <h4>Luxury Fleet</h4>
+        <p>Late-model sedans, SUVs, and vans, detailed before every reservation.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h4>Transparent Pricing</h4>
+        <p>Flat, upfront rates with no surge pricing and no hidden fees, ever.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h4>Always On Time</h4>
+        <p>Chauffeurs arrive early and track traffic in real time along your route.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-9.5-9.3C.8 8.6 2.3 5 6 5c2 0 3.4 1.1 4 2.2C10.6 6.1 12 5 14 5c3.7 0 5.2 3.6 3.5 6.7C19 15.8 12 21 12 21z"/></svg></div>
+        <h4>Meet &amp; Greet</h4>
+        <p>Your chauffeur waits inside baggage claim with a name sign, ready to assist.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-wrap"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4.5 8-11.8V5l-8-3-8 3v5.2C4 17.5 12 22 12 22z"/></svg></div>
+        <h4>Licensed &amp; Insured</h4>
+        <p>Fully compliant with Washington State livery and commercial insurance law.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BOOKING PROCESS ============ -->
+<section class="section-pad" id="booking">
+  <div class="container">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <span class="eyebrow">How It Works</span>
+      <h2>Reserve Your Ride in Three Steps</h2>
+    </div>
+    <div class="process-row reveal-stagger">
+      <div class="process-step">
+        <div class="process-num">1</div>
+        <h3>Book Online</h3>
+        <p>Share your pickup location, time, and vehicle preference through our short booking form or by phone.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">2</div>
+        <h3>Driver Confirmation</h3>
+        <p>Receive your chauffeur's name, photo, and contact details well before your scheduled pickup.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">3</div>
+        <h3>Enjoy Your Ride</h3>
+        <p>Step into a clean, quiet vehicle and arrive relaxed — we handle traffic, timing, and luggage.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:60px;">
+      <a href="#quote" class="btn btn-gold">Book Your Ride Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section-pad bg-section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Client Reviews</span>
+      <h2>Trusted by Seattle's Frequent Travelers</h2>
+      <p>Rated 5.0 on Google by executives, families, and event planners across the region.</p>
+    </div>
+    <div class="testimonial-grid reveal-stagger">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <span class="stars">★★★★★</span>
+        <p class="txt">Used this company for my transition needs on multiple occasions. The driver is professional and the car is always spotless. I never worry about being late to the airport again.</p>
+        <div class="reviewer">
+          <div class="avatar">Y</div>
+          <div><div class="name">Y. Timmons</div><div class="meta">Google Review</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <span class="stars">★★★★★</span>
+        <p class="txt">We have been using this service for two years now for our airport transfers and every ride has been on time and comfortable. Booking is fast and the chauffeurs are excellent.</p>
+        <div class="reviewer">
+          <div class="avatar">J</div>
+          <div><div class="name">Jennifer Pierson</div><div class="meta">Google Review</div></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <span class="stars">★★★★★</span>
+        <p class="txt">Best car service I've experienced with exceptional customer care. Clean vehicle, well-dressed driver, and arrived exactly on time for our wedding party pickup.</p>
+        <div class="reviewer">
+          <div class="avatar">A</div>
+          <div><div class="name">Aidan Foris</div><div class="meta">Google Review</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section-pad" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Frequently Asked Questions</span>
+      <h2>Everything You Need to Know</h2>
+    </div>
+    <div class="faq-wrap reveal">
+      <div class="faq-item open">
+        <button class="faq-q"><span>How does SeaTac Airport pickup work?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Your chauffeur tracks your flight in real time and waits inside baggage claim with a name sign. Meet-and-greet service is included on every airport transfer, with no extra wait-time fee for domestic flights up to 30 minutes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>How far in advance should I book?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>We recommend booking at least 24 hours in advance, though we accommodate same-day and last-minute requests whenever a chauffeur is available. Corporate accounts can book recurring rides in advance.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What is your cancellation policy?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Reservations can be cancelled free of charge up to 4 hours before pickup. Cancellations inside that window, or no-shows, may be subject to a cancellation fee.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>How is pricing calculated?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Airport transfers and point-to-point trips are priced as flat rates based on distance and vehicle type. Hourly chauffeur service is billed per hour with a minimum booking. All quotes include taxes and gratuity is optional.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you charge for flight delays?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>No. We monitor your flight status and automatically adjust your chauffeur's arrival time at no additional charge, whether your flight is early or delayed.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>How much luggage can each vehicle hold?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Our executive sedans hold up to 2 large suitcases, our luxury SUVs up to 6, and our executive vans up to 10. Let us know your luggage count when booking so we can recommend the right vehicle.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you provide child car seats?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. Infant, toddler, and booster seats are available on request at no additional charge — please note the child's age when booking so we can prepare the correct seat.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What payment methods do you accept?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>We accept all major credit cards, corporate purchase orders, and direct billing for approved corporate accounts. Payment is processed securely at the time of booking or upon completion of the ride.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you offer corporate accounts?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. Corporate accounts include consolidated monthly billing, priority dispatch, and dedicated support for recurring executive and employee travel needs.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you provide wedding transportation packages?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. We offer hourly wedding packages covering the wedding party, family, and guest transportation, with a dedicated chauffeur and vehicle decoration options available on request.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Can I book an hourly chauffeur for multiple stops?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Absolutely. Hourly service is ideal for meetings, city tours, or multi-stop itineraries — your chauffeur and vehicle remain with you for the duration you book.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Which cities do you serve?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>We provide chauffeured transportation throughout Seattle, SeaTac, Bellevue, Redmond, Kirkland, Tacoma, Everett, Renton, Mercer Island, and Issaquah, with service available to destinations beyond on request.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Do you offer cruise port transfers?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Yes. We regularly transport guests to and from Pier 66 and Pier 91, timed to cruise line boarding and disembarkation schedules to avoid delays.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Is gratuity included in the price?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>Gratuity is not required but is always appreciated. You're welcome to add it during online booking or provide it directly to your chauffeur.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>What happens if I need to change my reservation?</span><span class="plus"></span></button>
+        <div class="faq-a"><p>You can modify your pickup time, location, or vehicle by phone or through your booking confirmation email at no charge, subject to chauffeur availability.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA BAND ============ -->
+<section class="cta-band" id="quote">
+  <svg class="route-svg" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true" style="opacity:0.4;">
+    <path class="route-path" d="M -50 250 C 250 260, 400 60, 600 60 S 950 260, 1250 250" style="animation-duration:2.5s;"/>
+  </svg>
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-soft);">Ready When You Are</span>
+    <h2 style="margin-top:18px;">Request Your Quote in Under a Minute</h2>
+    <p>No obligation. A member of our team will confirm your ride details by phone or email.</p>
+    <div class="btn-row">
+      <a href="tel:+12062956092" class="btn btn-gold">Call (206) 295‑6092</a>
+      <a href="#" class="btn btn-outline">Request a Quote</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" stroke="#C8A75A" stroke-width="1"/>
+            <path d="M6 24C11 14 16 10 20 10C24 10 29 14 34 24" stroke="#C8A75A" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="20" cy="10" r="1.6" fill="#C8A75A"/>
+          </svg>
+          <span class="logo-text"><span class="big">Seattle Town Car</span><span class="small">BEST RIDE</span></span>
+        </a>
+        <p>Premium chauffeured transportation for Seattle, SeaTac, and the greater Puget Sound region. Licensed, insured, and available around the clock.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M14 9V6a1 1 0 0 1 1-1h2V2h-2a4 4 0 0 0-4 4v3H8v3h3v8h3v-8h2.5l.5-3H14z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="10" x2="7" y2="17"/><line x1="7" y1="7" x2="7" y2="7.01"/><line x1="12" y1="17" x2="12" y2="10"/><path d="M12 13c0-1.5 1-2.5 2.5-2.5s2.5 1 2.5 2.5V17"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Airport Transfers</a></li>
+          <li><a href="#services">Corporate Travel</a></li>
+          <li><a href="#services">Hourly Chauffeur</a></li>
+          <li><a href="#services">Wedding Transportation</a></li>
+          <li><a href="#services">Cruise Transfers</a></li>
+          <li><a href="#services">City Tours</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Service Areas</h5>
+        <ul>
+          <li><a href="#">Seattle</a></li>
+          <li><a href="#">SeaTac</a></li>
+          <li><a href="#">Bellevue</a></li>
+          <li><a href="#">Redmond</a></li>
+          <li><a href="#">Kirkland</a></li>
+          <li><a href="#">Tacoma · Everett · Renton</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h5>Contact</h5>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a href="tel:+12062956092">(206) 295‑6092</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg><a href="mailto:book@seattletowncarbestride.com">book@seattletowncarbestride.com</a></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>9418 South 194th Street, Seattle, WA 98002</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Open 24 Hours, Every Day</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Seattle Town Car Best Ride. All rights reserved.</span>
+      <div>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+12062956092" class="float-call" aria-label="Call Seattle Town Car Best Ride">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const menuToggle = document.getElementById('menuToggle');
+  menuToggle.addEventListener('click', () => {
+    const open = header.classList.toggle('mobile-open');
+    menuToggle.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('#siteNav a').forEach(a => a.addEventListener('click', () => {
+    header.classList.remove('mobile-open');
+    menuToggle.classList.remove('open');
+  }));
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal, .reveal-stagger').forEach(el => io.observe(el));
+
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) { a.style.maxHeight = a.scrollHeight + 'px'; }
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) { other.classList.remove('open'); other.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      item.classList.toggle('open', !isOpen);
+      a.style.maxHeight = !isOpen ? a.scrollHeight + 'px' : null;
+    });
+  });
+</script>
+</body>
+</html>
